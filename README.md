@@ -69,3 +69,20 @@ pandas (see `load_wm811k.py`).
 - Zone boundaries (r ≤ 0.5, 0.5–0.8, > 0.8 of the map half-width) are my own choice, not a fab standard.
 - WM-811K has no process history, so cause links are hypotheses only.
 - Per-class mode is a balanced sample, so its overall yield is not a real yield.
+
+## KGD selection and stack yield
+
+Uses the same die-level sort results to look at a backend question: if passing dies are
+stacked 8 or 12 high, which ones should be left out, and how many good stacks does that cost?
+Sort fail rate by edge ring and failing neighbors is measured from the maps. Escape fraction,
+bond yield and stacking cost are not in WM-811K, so they are inputs and I swept them.
+
+```
+python make_synthetic_kgd.py          # checks on fake wafers with known bad dies
+python run_kgd_stack.py --pkl LSWMD.pkl --lots-file lots_200.txt
+python make_figures_kgd.py
+```
+
+Files: `kgd_lib.py`, `run_kgd_stack.py`, `kgd_queries.sql`, `make_synthetic_kgd.py`,
+`make_figures_kgd.py`. Results in `results_kgd/summary_kgd_stack.md`, write-up in
+`FINDINGS_kgd_stack.md`.
