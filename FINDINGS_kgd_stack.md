@@ -81,4 +81,3 @@ Over the whole range (eps 0.2% to 10%, outer ring x1 to x3, 8 and 12 high, fig_k
   formula matched building the stacks at random (z = +0.25 and -0.10, 20 runs).
 - Everything after "Measured" depends on the assumed inputs. WM-811K is public data with no
   product type, so this is not HBM data.
-- I used an AI coding assistant for parts of the code and checked each step with the tests above.
