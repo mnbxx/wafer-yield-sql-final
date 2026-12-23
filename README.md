@@ -6,7 +6,8 @@ SQL, flags low lots, and links each spatial fail pattern to candidate process an
 
 Results and interpretation are in [FINDINGS.md](FINDINGS.md). In short: most yield loss is spread
 across ordinary wafers; of five flagged low lots, two were single-wafer lots (one likely a test or data
-problem), one showed a repeated position-dependent fail, and one was a real lot-level excursion. A zone
+problem), one showed a repeated position-dependent fail, and two were low on every wafer (24 wafers at
+11–63 %, 4 wafers at 18–26 %), which makes them lot-level excursion candidates. A zone
 metric that ignored the normal edge loss matched only half of the Center labels; subtracting that
 baseline raised agreement from 49.9 % to 84.7 %.
 
@@ -79,10 +80,11 @@ bond yield and stacking cost are not in WM-811K, so they are inputs and I swept 
 
 ```
 python make_synthetic_kgd.py          # checks on fake wafers with known bad dies
-python run_kgd_stack.py --pkl LSWMD.pkl --lots-file lots_200.txt
-python make_figures_kgd.py
+python run_kgd_stack.py --pkl data/LSWMD.pkl --lots-file lots_200.txt   # writes results_kgd/
+python make_figures_kgd.py --res results_kgd
 ```
 
 Files: `kgd_lib.py`, `run_kgd_stack.py`, `kgd_queries.sql`, `make_synthetic_kgd.py`,
-`make_figures_kgd.py`. Results in `results_kgd/summary_kgd_stack.md`, write-up in
+`make_figures_kgd.py`, `lots_200.txt` (the 200 lots used in both analyses). The committed results are
+`summary_kgd_stack.md` and the `kgd_*.csv` files in the repository root; the write-up is in
 `FINDINGS_kgd_stack.md`.
