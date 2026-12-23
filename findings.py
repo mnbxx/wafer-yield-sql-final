@@ -35,6 +35,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 LOW_WAFER = 0.5          # a wafer below 50 % yield counts as a "bad wafer"
+WHOLE_LOT_LOW = 0.70      # best wafer below this = every wafer in the lot is low
 SPREAD_FEW_BAD = 0.30    # lot whose best-worst wafer gap > 30 pts = "a few bad wafers"
 ROBUST_Z = -3.0          # robust z below this = flagged lot (median / MAD rule)
 LABEL_GAP = 0.05         # zone gap (5 pts) needed for a label to count as consistent
@@ -63,6 +64,8 @@ def read(folder: Path, name: str) -> pd.DataFrame:
 def lot_type(row) -> str:
     if row.n_wafers == 1:
         return "single wafer - cannot judge the lot"
+    if row.best_wafer_yield < WHOLE_LOT_LOW:
+        return "whole lot low"
     if row.best_wafer_yield - row.worst_wafer_yield > SPREAD_FEW_BAD:
         return "a few bad wafers"
     return "whole lot low"
