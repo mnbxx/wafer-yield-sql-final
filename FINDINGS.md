@@ -21,8 +21,10 @@ robust z < −3) flags the same five. Looking at each one changed the conclusion
   yield, which points to a test or data problem before a process one.
 - lot14401 has three wafers that fail in the same place, a vertical band through the center. A
   repeated, position-dependent fail like this is systematic, not random.
-- lot2688 (24 wafers, 11–63 % yield, best wafer 62.6 %) is the only lot with enough evidence for a
-  true lot-level excursion.
+- Two lots are low on every wafer, so they are the lot-level excursion candidates. lot2688 has 24
+  wafers at 11–63 % yield, 12 of them below 50 %. lot23046 has only 4 wafers, but all of them sit at
+  18–26 %. lot2688 has more wafers behind it; lot23046 is lower and more uniform. WM-811K has no
+  process history, so I cannot say what caused either one.
 
 The first version of the lot table labeled single-wafer lots as "whole lot low", and the 0 % lot
 dragged the mean and σ. The table now shows the wafer count, marks single-wafer lots as "cannot
